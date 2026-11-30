@@ -20,7 +20,7 @@ export function HeroGoogleReviews({ className }: { className?: string }) {
         ))}
       </div>
       <span className="text-muted-foreground transition-colors group-hover:text-foreground">
-        <span className="font-bold text-foreground">5.0 Excellent</span> | 50+ Patient Reviews
+        Patient reviews on Google
       </span>
     </Link>
   );

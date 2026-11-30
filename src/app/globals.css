@@ -4,34 +4,34 @@
 
 @layer base {
   :root {
-    --background: 210 20% 98%; /* Almost white */
-    --foreground: 215 15% 25%; /* Darker gray for text */
+    --background: 41 50% 96%; /* bone paper */
+    --foreground: 168 27% 9%; /* deep ink green */
 
-    --card: 0 0% 100%;
-    --card-foreground: 215 15% 25%;
+    --card: 41 50% 98%;
+    --card-foreground: 168 27% 9%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 215 15% 25%;
+    --popover: 41 50% 98%;
+    --popover-foreground: 168 27% 9%;
 
-    --primary: 35 50% 50%; /* Bronze */
-    --primary-foreground: 35 50% 98%;
+    --primary: 9 57% 38%; /* oxblood */
+    --primary-foreground: 41 50% 96%;
 
-    --secondary: 35 30% 90%; /* Light bronze/beige */
-    --secondary-foreground: 35 50% 25%;
+    --secondary: 37 25% 79%; /* stone */
+    --secondary-foreground: 168 27% 9%;
 
-    --muted: 35 30% 90%;
-    --muted-foreground: 35 20% 45%;
+    --muted: 38 25% 88%;
+    --muted-foreground: 60 6% 34%;
 
-    --accent: 45 100% 55%; /* Gold */
-    --accent-foreground: 45 100% 10%;
+    --accent: 84 22% 39%; /* olive */
+    --accent-foreground: 41 50% 96%;
 
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 62% 38%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 35 30% 80%;
-    --input: 35 30% 80%;
-    --ring: 35 50% 50%; /* Bronze */
-    --radius: 0.5rem;
+    --border: 37 18% 76%;
+    --input: 37 18% 76%;
+    --ring: 9 57% 38%;
+    --radius: 0.25rem;
   }
 
   .dark {
@@ -142,5 +142,25 @@
 
   .scroll-animate-down {
     transform: translateY(-30px);
+  }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 36s linear infinite;
+}
+
+.animate-marquee:hover,
+.animate-marquee:focus-within {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
   }
 }

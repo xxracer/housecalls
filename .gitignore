@@ -43,3 +43,18 @@ next-env.d.ts
 # firebase
 firebase-debug.log
 firestore-debug.log
+# ------------------------------------------------------------------
+# Local artifacts that do not affect the deployed site or its SEO.
+# Keep public/, src/, scripts/, docs/ and tests/ tracked: they are
+# what actually builds and ranks the site.
+# ------------------------------------------------------------------
+/.playwright-mcp/
+/.superpowers/
+/test-results/
+/playwright-report/
+/.vitest/
+/.turbo/
+/*.log
+/*.png
+/*.bin
+/.claude/settings.local.json

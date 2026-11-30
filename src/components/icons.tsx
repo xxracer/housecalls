@@ -7,6 +7,8 @@ import {
   MonitorSmartphone,
   Home,
   CheckCircle2,
+  Syringe,
+  Sparkles,
   type LucideIcon
 } from 'lucide-react';
 
@@ -18,6 +20,8 @@ export const icons = {
   MonitorSmartphone,
   Home,
   CheckCircle2,
+  Syringe,
+  Sparkles,
 };
 
 interface IconProps extends LucideProps {

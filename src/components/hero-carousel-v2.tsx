@@ -19,7 +19,7 @@ type ImageCarouselProps = {
 export const HeroCarouselV2 = ({ services }: ImageCarouselProps) => {
   return (
     <Carousel
-      className="w-full overflow-hidden rounded-lg shadow-2xl"
+      className="w-full overflow-hidden rounded-none shadow-2xl"
       plugins={[Autoplay({ delay: 5000, stopOnInteraction: false })]}
       opts={{ loop: true }}
     >

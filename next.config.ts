@@ -1,7 +1,14 @@
 import type {NextConfig} from 'next';
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async redirects() {
+    return [
+      { source: '/services/weight-loss', destination: '/services/ozempic', permanent: true },
+      { source: '/llm.txt', destination: '/llms.txt', permanent: true },
+      { source: '/blog/telemedicine-for-busy-professionals', destination: '/blog/telehealth-for-houston-professionals', permanent: true },
+      { source: '/blog/what-to-expect-from-house-call', destination: '/blog/house-call-doctor-houston-what-to-expect', permanent: true },
+    ];
+  },
   typescript: {
     ignoreBuildErrors: true,
   },

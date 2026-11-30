@@ -26,12 +26,16 @@ describe('hero service carousel and chat', () => {
 
   it('ships a guided chat: greeting, name, service list, human fallback and booking', () => {
     const source = read('src/components/predefined-chat.tsx');
-    expect(source).toContain('Hi, how can I help you today?');
+    expect(source).toContain('How can I help you today?');
     expect(source).toContain('pleasure of speaking with');
     expect(source).toContain('no humans are available');
     expect(source).toContain('/contact');
     expect(source).toContain('/es/contacto');
     expect(source).toContain('911');
+    expect(source).toContain('Little Noble');
+    expect(source).toContain('Hola, soy Little Noble');
+    expect(source).toContain('noble-chat-greeted');
+    expect(source).not.toContain('Nobu');
     expect(source).toContain('router.push');
     expect(source).toContain('#booking');
   });

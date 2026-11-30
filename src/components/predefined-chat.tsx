@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { MessageCircle, X, ArrowRight, Send } from 'lucide-react';
@@ -25,13 +25,39 @@ export function PredefinedChat({ lang = 'en' }: { lang?: 'en' | 'es' }) {
   const contactHref = es ? '/es/contacto' : '/contact';
 
   const [open, setOpen] = useState(false);
+  const [showGreeting, setShowGreeting] = useState(false);
   const [stage, setStage] = useState<Stage>('name');
   const [selected, setSelected] = useState<ChatGroup | null>(null);
   const [input, setInput] = useState('');
   const [history, setHistory] = useState<Message[]>([
-    { role: 'bot', text: es ? 'Hola, ¿cómo puedo ayudarle hoy?' : 'Hi, how can I help you today?' },
+    {
+      role: 'bot',
+      text: es
+        ? 'Hola, soy Little Noble, el asistente de Noble Health. ¿En qué te puedo ayudar?'
+        : 'Hi, I’m Little Noble, the Noble Health assistant. How can I help you today?',
+    },
     { role: 'bot', text: es ? '¿Con quién tengo el gusto de hablar?' : 'Who do I have the pleasure of speaking with?' },
   ]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (window.sessionStorage.getItem('noble-chat-greeted') === '1') return;
+    const timer = window.setTimeout(() => {
+      if (window.sessionStorage.getItem('noble-chat-greeted') !== '1') setShowGreeting(true);
+    }, 1800);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  function openChat() {
+    setOpen(true);
+    setShowGreeting(false);
+    if (typeof window !== 'undefined') window.sessionStorage.setItem('noble-chat-greeted', '1');
+  }
+
+  function dismissGreeting() {
+    setShowGreeting(false);
+    if (typeof window !== 'undefined') window.sessionStorage.setItem('noble-chat-greeted', '1');
+  }
 
   const add = (message: Message) => setHistory((current) => [...current, message]);
   const addUser = (text: string) => add({ role: 'user', text });
@@ -146,11 +172,45 @@ export function PredefinedChat({ lang = 'en' }: { lang?: 'en' | 'es' }) {
 
   return (
     <>
+      {showGreeting && !open && (
+        <div
+          role="status"
+          className="fixed bottom-36 right-4 z-[60] w-[min(300px,calc(100vw-2rem))] animate-fade-in-up border bg-card p-4 shadow-xl lg:bottom-24 lg:right-6"
+        >
+          <button
+            type="button"
+            onClick={dismissGreeting}
+            aria-label={es ? 'Cerrar saludo' : 'Dismiss greeting'}
+            className="absolute right-2 top-2 text-muted-foreground hover:text-foreground"
+          >
+            <X className="h-4 w-4" />
+          </button>
+          <div className="flex items-center gap-2 pr-6">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary font-mono text-[10px] font-bold text-primary-foreground">
+              LN
+            </span>
+            <p className="font-headline text-sm font-bold">Little Noble</p>
+          </div>
+          <p className="mt-2 text-sm text-muted-foreground">
+            {es
+              ? 'Hola, soy Little Noble. ¿En qué te puedo ayudar?'
+              : 'Hi, I’m Little Noble. How can I help you today?'}
+          </p>
+          <button
+            type="button"
+            onClick={openChat}
+            className="mt-3 w-full bg-primary py-2 text-xs font-bold text-primary-foreground"
+          >
+            {es ? 'Hablar con Little Noble' : 'Chat with Little Noble'}
+          </button>
+        </div>
+      )}
+
       <button
         type="button"
-        onClick={() => setOpen((value) => !value)}
+        onClick={() => (open ? setOpen(false) : openChat())}
         aria-expanded={open}
-        aria-label={es ? 'Abrir chat de ayuda' : 'Open help chat'}
+        aria-label={es ? 'Abrir chat con Little Noble' : 'Chat with Little Noble'}
         className="fixed bottom-20 right-4 z-[60] flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform hover:scale-105 lg:bottom-6 lg:right-6"
       >
         {open ? <X className="h-6 w-6" /> : <MessageCircle className="h-6 w-6" />}
@@ -164,8 +224,8 @@ export function PredefinedChat({ lang = 'en' }: { lang?: 'en' | 'es' }) {
         >
           <div className="flex items-center justify-between border-b bg-secondary px-4 py-3">
             <div>
-              <p className="font-headline text-sm font-bold">Noble Health</p>
-              <p className="text-[11px] text-muted-foreground">{es ? 'Asistente' : 'Assistant'}</p>
+              <p className="font-headline text-sm font-bold">Little Noble</p>
+              <p className="text-[11px] text-muted-foreground">{es ? 'Asistente de Noble Health' : 'Noble Health assistant'}</p>
             </div>
             <button type="button" onClick={() => setOpen(false)} aria-label={es ? 'Cerrar chat' : 'Close chat'}>
               <X className="h-5 w-5" />
